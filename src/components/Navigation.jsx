@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
-import { mainMenu } from "../data/Important";
+import mainMenu from "../data/mainMenu.json";
 
 const Navigation = () => {
    const currentRoute = useLocation();

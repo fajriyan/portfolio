@@ -1,5 +1,5 @@
 import { useState } from "react";
-import DataProject from "../data/Important";
+import DataProject from "../data/projects.json";
 
 const Cards = () => {
   const [selected, setSelected] = useState("");

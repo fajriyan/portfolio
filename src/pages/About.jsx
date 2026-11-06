@@ -1,6 +1,7 @@
 import Navigation from "../components/Navigation";
 import FollowMe from "../components/Follow";
-import { DataExp, DataLearnings } from "../data/Important";
+import DataExp from "../data/skills.json";
+import DataLearnings from "../data/learnings.json";
 import { Link } from "react-router";
 import Subscribe from "../components/Subscribe";
 import GithubActivity from "../components/GithubActivity";

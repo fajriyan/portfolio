@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import DataProject from "../data/Important";
+import DataProject from "../data/projects.json";
 
 const SummaryPro = () => {
    return (

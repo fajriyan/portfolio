@@ -1,4 +1,4 @@
-import { ContactBTN } from "../data/Important";
+import ContactBTN from "../data/contacts.json";
 
 const FollowMe = () => {
   return (
