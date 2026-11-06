@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "status": "University",
+    "name": "Universitas PGRI Kanjuruhan Malang",
+    "major": "S1 Teknik Informatika",
+    "since": "From 2018 - 2022"
+  },
+  {
+    "id": 2,
+    "status": "Senior High School",
+    "name": "Sekolah Menengah Akhir 6 Lamongan",
+    "major": "Matematika dan Ilmu Alam",
+    "since": "From 2016 - 2018"
+  }
+]
