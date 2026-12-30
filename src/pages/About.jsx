@@ -110,7 +110,7 @@ const About = () => {
                      </h1>
 
                      <p className="mt-1 text-sm text-gray-700 text-justify">
-                        Fullstack Developer with approximately 3 years of
+                        Fullstack Developer with approximately 4+ years of
                         experience in web development, from monolith
                         architecture to microservices. Strong frontend
                         expertise, especially in building responsive, intuitive,
@@ -201,7 +201,9 @@ const About = () => {
                      <p className="text-sm">
                         Part-time Teaching Class Sekawan Media Industry
                      </p>
-                     <p className="text-slate-700 text-sm">October 2025</p>
+                     <p className="text-slate-700 text-sm">
+                        October 2025, January 2026
+                     </p>
                   </button>
                   <button
                      type="button"
@@ -234,7 +236,7 @@ const About = () => {
                      <h3 className="font-bold text-lg text-slate-800">
                         Sekawan Media | PT Sekawan Media Informatika
                      </h3>
-                     <p className="text-sm">Frontend & Web Developer</p>
+                     <p className="text-sm">Intern, Frontend & Web Developer</p>
                      <p className="text-slate-700 text-sm">
                         June 2022 - August 2023
                      </p>

@@ -1,4 +1,8 @@
-import React, { useState } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const CopyIcon = ({ size = 14, color = "currentColor" }) => (
    <svg
@@ -154,7 +158,7 @@ function PackageCard({ pkg }) {
                "border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease",
             transform: hovered ? "translateY(-4px)" : "translateY(0)",
          }}
-         className="rounded-xl overflow-hidden flex flex-col"
+         className="package-card rounded-xl overflow-hidden flex flex-col"
       >
          <div
             style={{
@@ -290,17 +294,119 @@ function PackageCard({ pkg }) {
 }
 
 export default function PackageShowcase() {
+   const sectionRef = useRef(null);
+   const bgRef = useRef(null);
+
+   useLayoutEffect(() => {
+      const reduceMotion = window.matchMedia(
+         "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      const ctx = gsap.context(() => {
+         if (reduceMotion) {
+            gsap.set(bgRef.current, {
+               clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)",
+            });
+            return;
+         }
+
+         const header = sectionRef.current.querySelector(".package-header");
+         const cards = gsap.utils.toArray(".package-card", sectionRef.current);
+
+         // pita hitam naik menutupi layar saat section masuk
+         gsap.fromTo(
+            bgRef.current,
+            { clipPath: "inset(100% 0% 0% 0% round 36px 36px 0px 0px)" },
+            {
+               clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)",
+               ease: "power2.out",
+               scrollTrigger: {
+                  trigger: sectionRef.current,
+                  start: "top bottom",
+                  end: "top top",
+                  scrub: 0.6,
+               },
+            }
+         );
+
+         const mm = gsap.matchMedia();
+
+         mm.add("(min-width: 1024px)", () => {
+            const tl = gsap.timeline({
+               scrollTrigger: {
+                  trigger: sectionRef.current,
+                  start: "top top",
+                  end: "+=1400",
+                  pin: true,
+                  scrub: 0.6,
+                  anticipatePin: 1,
+               },
+            });
+
+            tl.fromTo(
+               header,
+               { opacity: 0, y: 40, scale: 0.94 },
+               { opacity: 1, y: 0, scale: 1, ease: "back.out(1.7)" },
+               0
+            ).fromTo(
+               cards,
+               {
+                  opacity: 0,
+                  y: (i) => 130 + i * 30,
+                  scale: 0.82,
+                  rotate: (i) => [-8, 6, -5][i],
+               },
+               {
+                  opacity: 1,
+                  y: 0,
+                  scale: 1,
+                  rotate: 0,
+                  stagger: 0.16,
+                  ease: "back.out(1.6)",
+               },
+               0.22
+            );
+         });
+
+         mm.add("(max-width: 1023px)", () => {
+            gsap.fromTo(
+               [header, ...cards],
+               { opacity: 0, y: 60 },
+               {
+                  opacity: 1,
+                  y: 0,
+                  stagger: 0.12,
+                  ease: "back.out(1.5)",
+                  scrollTrigger: {
+                     trigger: sectionRef.current,
+                     start: "top 65%",
+                  },
+               }
+            );
+         });
+      }, sectionRef);
+
+      return () => ctx.revert();
+   }, []);
+
    return (
       <section
-         style={{ backgroundColor: "#0A0B0D" }}
-         className="w-full px-6 py-32"
+         ref={sectionRef}
+         className="relative w-full px-6 py-24 overflow-hidden lg:h-[100dvh] lg:py-0 lg:flex lg:items-center"
       >
          <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
       `}</style>
 
-         <div className="container mx-auto">
-            <div className="mb-10">
+         <div
+            ref={bgRef}
+            aria-hidden
+            className="absolute inset-0"
+            style={{ backgroundColor: "#0A0B0D" }}
+         />
+
+         <div className="relative z-10 w-full container mx-auto">
+            <div className="package-header mb-10">
                <p
                   style={{
                      color: "#5A6069",
